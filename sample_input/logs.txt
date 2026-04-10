@@ -1,0 +1,45 @@
+2026-04-08 14:00:01 INFO  [main] Application started. Workers: 4, PID: 28301
+2026-04-08 14:00:02 INFO  [db] PostgreSQL connection pool initialized (min=2, max=10)
+2026-04-08 14:00:02 INFO  [cache] Redis connected at 127.0.0.1:6379, DB=0
+2026-04-08 14:00:03 INFO  [inventory] Loaded 847 SKUs into inventory cache
+2026-04-08 14:00:05 INFO  [healthcheck] All systems nominal
+2026-04-08 14:12:33 INFO  [api] POST /orders — user_id=u-9821, order_id=ORD-20260408-4415
+2026-04-08 14:12:33 INFO  [pricing] Computing total for ORD-20260408-4415 (3 items, no coupon)
+2026-04-08 14:12:33 INFO  [pricing] Subtotal: $142.97, Discount: $0.00, Tax: $11.44, Total: $154.41
+2026-04-08 14:12:34 INFO  [inventory] Reserved stock for ORD-20260408-4415
+2026-04-08 14:12:34 INFO  [api] 201 Created — ORD-20260408-4415 confirmed
+2026-04-08 14:15:01 WARN  [cache] Cache miss on pricing key 'price:SKU-009' — falling back to DB
+2026-04-08 14:15:02 INFO  [cache] Repopulated pricing cache for SKU-009
+2026-04-08 14:18:47 INFO  [api] POST /orders — user_id=u-3302, order_id=ORD-20260408-4416
+2026-04-08 14:18:47 INFO  [pricing] Computing total for ORD-20260408-4416 (1 item, coupon=SAVE10)
+2026-04-08 14:18:47 INFO  [pricing] Subtotal: $49.99, Discount: $10.00, Tax: $3.20, Total: $43.19
+2026-04-08 14:18:48 INFO  [api] 201 Created — ORD-20260408-4416 confirmed
+2026-04-08 14:22:10 INFO  [api] POST /orders — user_id=u-7781, order_id=ORD-20260408-4417
+2026-04-08 14:22:10 INFO  [pricing] Computing total for ORD-20260408-4417 (2 items, coupon=ELEC20)
+2026-04-08 14:22:10 WARN  [pricing] Coupon ELEC20 scoped to categories=['electronics'], but cart contains mixed categories: ['electronics', 'books']
+2026-04-08 14:22:10 INFO  [pricing] Subtotal: $129.98, Discount: $26.00, Tax: $8.32, Total: $112.30
+2026-04-08 14:22:10 ERROR [audit] PRICING DISCREPANCY on ORD-20260408-4417: expected discount $18.00 for electronics-only scope, computed $26.00. Delta: $8.00.
+Traceback (most recent call last):
+  File "/var/www/ecommerce/audit.py", line 112, in verify_order_pricing
+    assert computed_discount == expected_discount, f"Discount mismatch: {computed_discount} != {expected_discount}"
+  File "/var/www/ecommerce/pricing.py", line 65, in apply_coupon
+    eligible_subtotal = subtotal  # full subtotal used instead of category-filtered subtotal
+AssertionError: Discount mismatch: 26.0 != 18.0
+2026-04-08 14:22:11 WARN  [audit] Order ORD-20260408-4417 flagged for manual review
+2026-04-08 14:22:11 INFO  [inventory] Reserved stock for ORD-20260408-4417
+2026-04-08 14:22:11 INFO  [api] 201 Created — ORD-20260408-4417 confirmed (audit flag raised)
+2026-04-08 14:25:00 INFO  [healthcheck] All systems nominal
+2026-04-08 14:30:12 INFO  [api] POST /orders — user_id=u-1150, order_id=ORD-20260408-4418
+2026-04-08 14:30:12 INFO  [pricing] Computing total for ORD-20260408-4418 (2 items, coupon=BOOKS15)
+2026-04-08 14:30:12 WARN  [pricing] Coupon BOOKS15 scoped to categories=['books'], but cart contains mixed categories: ['books', 'home']
+2026-04-08 14:30:12 INFO  [pricing] Subtotal: $104.97, Discount: $15.75, Tax: $7.14, Total: $96.36
+2026-04-08 14:30:12 ERROR [audit] PRICING DISCREPANCY on ORD-20260408-4418: expected discount $12.00 for books-only scope, computed $15.75. Delta: $3.75.
+2026-04-08 14:30:13 WARN  [audit] Order ORD-20260408-4418 flagged for manual review
+2026-04-08 14:30:13 INFO  [api] 201 Created — ORD-20260408-4418 confirmed (audit flag raised)
+2026-04-08 14:35:00 INFO  [metrics] Hourly stats — orders: 4, revenue: $406.28, avg_latency: 42ms
+2026-04-08 14:35:01 WARN  [gc] GC pause 18ms on generation 2 collection
+2026-04-08 14:40:00 INFO  [healthcheck] All systems nominal
+2026-04-08 14:42:22 WARN  [db] Slow query on orders table: 312ms (threshold: 200ms)
+2026-04-08 14:45:00 INFO  [healthcheck] All systems nominal
+2026-04-08 14:47:55 INFO  [cache] Evicted 12 stale pricing entries
+2026-04-08 14:50:00 INFO  [healthcheck] All systems nominal
